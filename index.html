@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gustavo Akihiro — Portfólio</title>
 <meta name="description" content="Gustavo Akihiro — suporte de TI e desenvolvimento web. Estudante de Engenharia de Computação na Unifev.">
+<link rel="alternate" hreflang="pt-BR" href="https://gstvakihiro.github.io/">
+<link rel="alternate" hreflang="en" href="https://gstvakihiro.github.io/en/">
 <link rel="icon" href="img/foto.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gstvakihiro.github.io/">
@@ -40,8 +42,19 @@ a{color:#E6EDF3;text-decoration:none;transition:color .2s}a:hover{color:#fff}
 .mnav[open] .hb1{transform:translateY(6px) rotate(45deg)}.mnav[open] .hb2{opacity:0}.mnav[open] .hb3{transform:translateY(-6px) rotate(-45deg)}
 .mnav[open] .mpanel{animation:rise .25s ease-out both}
 @media (max-width:720px){.dnav{display:none}.mnav{display:block}}
-@supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;clip-path:none!important}}
+.t-ok{color:#E6EDF3}.t-dim{color:#6E7681}.t-err{color:#FF7B72}.t-cmd{color:#9DA7B3;margin-top:8px}
+#term-out div{white-space:pre-wrap}#term-out a{color:var(--ac);text-decoration:none}#term-out a:hover{text-decoration:underline}
+#term-in{all:unset;flex:1;min-width:0;color:#E6EDF3;caret-color:var(--ac)}#term-in::placeholder{color:#4A5563}
+.cp-b,.copied .cp-a{display:none}.copied .cp-b{display:inline}
+@keyframes marq{to{transform:translateX(-50%)}}
+.mq{display:flex;width:max-content;animation:marq 45s linear infinite}.mqw:hover .mq{animation-play-state:paused}
+#projetos .card{position:relative}#projetos .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 45%);opacity:0;transition:opacity .3s}#projetos .card:hover::after{opacity:1}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@keyframes count{from{--n:0}}
+.cnt{--n:var(--to);counter-reset:n var(--n);animation:count 2.2s cubic-bezier(.2,.7,.2,1) both}.cnt::after{content:counter(n)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@supports (animation-timeline:view()){.cnt{animation-timeline:view();animation-range:entry 20% cover 45%}.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;clip-path:none!important}.sr{clip-path:inset(50%)!important}}
 </style>
 <style>html{scroll-behavior:smooth}section{scroll-margin-top:72px}</style>
 </head>
@@ -51,6 +64,7 @@ a{color:#E6EDF3;text-decoration:none;transition:color .2s}a:hover{color:#fff}
 <header style="position: sticky; top: 0; z-index: 5; background: rgba(11,15,20,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06)">
 <div style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
 <a href="#topo" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #E6EDF3">~/gstvakihiro<span style="color: var(--ac); animation: blink 1.1s steps(1) infinite">_</span></a>
+<div style="display: flex; align-items: center; gap: 12px">
 <nav class="dnav" aria-label="Seções" style="flex-wrap: wrap; gap: 2px; font-size: 14px">
 <a class="nl" href="#sobre" style="padding: 10px 12px; color: #9DA7B3">Sobre</a>
 <a class="nl" href="#experiencia" style="padding: 10px 12px; color: #9DA7B3">Experiência</a>
@@ -58,6 +72,7 @@ a{color:#E6EDF3;text-decoration:none;transition:color .2s}a:hover{color:#fff}
 <a class="nl" href="#projetos" style="padding: 10px 12px; color: #9DA7B3">Projetos</a>
 <a class="nl" href="#contato" style="padding: 10px 12px; color: #9DA7B3">Contato</a>
 </nav>
+<a class="nl" href="en/" hreflang="en" lang="en" aria-label="English version" style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 40px; padding: 0 10px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9D1D9">EN</a>
 <details class="mnav">
 <summary aria-label="Abrir menu" style="display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 44px; height: 44px; align-items: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); box-sizing: border-box">
 <span class="hb hb1"></span>
@@ -73,10 +88,12 @@ a{color:#E6EDF3;text-decoration:none;transition:color .2s}a:hover{color:#fff}
 </nav>
 </details>
 </div>
+</div>
 </header>
 
 <section id="topo" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.06)">
 <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 80%); mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 80%)"></div>
+<canvas id="net" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
 <div aria-hidden="true" style="position: absolute; top: -160px; left: 8%; width: 460px; height: 460px; border-radius: 50%; background: var(--ac); opacity: .13; filter: blur(110px); animation: drift 16s ease-in-out infinite"></div>
 <div aria-hidden="true" style="position: absolute; bottom: -200px; right: 6%; width: 420px; height: 420px; border-radius: 50%; background: #58A6FF; opacity: .1; filter: blur(120px); animation: drift 20s ease-in-out infinite reverse"></div>
 
@@ -99,25 +116,94 @@ disponível a partir de jan/2027
 </div>
 </div>
 
-<div class="in" aria-hidden="true" style="animation-delay: .35s; flex: 1 1 360px; min-width: 0; background: rgba(19,25,32,.85); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8)">
+<div class="in" style="animation-delay: .35s; flex: 1 1 360px; min-width: 0; background: rgba(19,25,32,.85); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8)">
 <div style="display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.06)">
 <span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F57"></span>
 <span style="width: 11px; height: 11px; border-radius: 50%; background: #FEBC2E"></span>
 <span style="width: 11px; height: 11px; border-radius: 50%; background: #28C840"></span>
 <span style="margin-left: 8px; font-size: 12px; color: #6E7681">gustavo@portfolio: ~</span>
 </div>
-<div style="padding: 18px 20px 22px; color: #9DA7B3">
+<div id="term-body" style="padding: 18px 20px 22px; color: #9DA7B3; max-height: 340px; overflow-y: auto">
+<div aria-hidden="true">
 <div class="ty" style="animation-delay: .8s"><span style="color: var(--ac)">$</span> whoami</div>
 <div class="ty" style="animation-delay: 1.5s; color: #E6EDF3">gustavo akihiro — suporte N1 &amp; dev web</div>
 <div class="ty" style="animation-delay: 2.3s; margin-top: 8px"><span style="color: var(--ac)">$</span> cat formacao.txt</div>
 <div class="ty" style="animation-delay: 3s; color: #E6EDF3">eng. de computação · unifev · 9º período</div>
 <div class="ty" style="animation-delay: 3.8s; margin-top: 8px"><span style="color: var(--ac)">$</span> ls projetos/</div>
 <div class="ty" style="animation-delay: 4.5s; color: #E6EDF3">presidente/  gena/  dexforge/  ...</div>
-<div class="ty" style="animation-delay: 5.3s; margin-top: 8px"><span style="color: var(--ac)">$</span> <span style="display: inline-block; width: 8px; height: 15px; vertical-align: -2px; background: var(--ac); animation: blink 1s steps(1) infinite"></span></div>
+</div>
+<div id="term-out" role="log" aria-live="polite"></div>
+<div class="ty" style="animation-delay: 5.3s; margin-top: 8px; display: flex; gap: 8px; align-items: center"><label for="term-in" style="color: var(--ac)">$</label><input id="term-in" type="text" autocomplete="off" spellcheck="false" aria-label="Digite um comando do terminal" placeholder="digite help e aperte Enter"></div>
 </div>
 </div>
 </div>
 </section>
+
+<section aria-label="Números" style="border-bottom: 1px solid rgba(255,255,255,.06); background: #0D1218">
+<div class="rv" style="max-width: 1120px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: clamp(36px, 5vw, 48px); line-height: 1; font-weight: 800; color: #F0F6FC; letter-spacing: -0.03em"><span class="sr">5</span><span class="cnt" aria-hidden="true" style="--to: 5"></span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9DA7B3">projetos publicados</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: clamp(36px, 5vw, 48px); line-height: 1; font-weight: 800; color: #F0F6FC; letter-spacing: -0.03em"><span class="sr">3</span><span class="cnt" aria-hidden="true" style="--to: 3"></span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9DA7B3">sistemas no ar</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: clamp(36px, 5vw, 48px); line-height: 1; font-weight: 800; color: #F0F6FC; letter-spacing: -0.03em"><span class="sr">223</span><span class="cnt" aria-hidden="true" style="--to: 223"></span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9DA7B3">testes automatizados</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: clamp(36px, 5vw, 48px); line-height: 1; font-weight: 800; color: #F0F6FC; letter-spacing: -0.03em"><span class="sr">1</span><span class="cnt" aria-hidden="true" style="--to: 1"></span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9DA7B3">sistema em uso por cliente real</span>
+</div>
+</div>
+</section>
+
+<div class="mqw" aria-hidden="true" style="overflow: hidden; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.06); background: #0B0F14; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #8B949E; white-space: nowrap">
+<div class="mq">
+<div style="display: flex">
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Python<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">C#<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">JavaScript<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">TypeScript<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">React<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Next.js<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Django<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">FastAPI<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">.NET<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">WebSocket<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">PostgreSQL<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">SQL Server<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Supabase<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Redis<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Docker<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Git<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">GitHub Actions<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Tailwind CSS<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+</div>
+<div style="display: flex">
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Python<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">C#<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">JavaScript<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">TypeScript<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">React<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Next.js<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Django<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">FastAPI<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">.NET<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">WebSocket<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">PostgreSQL<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">SQL Server<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Supabase<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Redis<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Docker<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Git<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">GitHub Actions<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Tailwind CSS<span style="width: 6px; height: 6px; background: var(--ac); transform: rotate(45deg); opacity: .7"></span></span>
+</div>
+</div>
+</div>
 
 <main style="max-width: 1120px; margin: 0 auto; padding: 0 24px">
 
@@ -125,7 +211,7 @@ disponível a partir de jan/2027
 <h2 style="flex: 1 1 200px; margin: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ac)">01</span><span style="font-size: 26px; font-weight: 700; color: #F0F6FC; letter-spacing: -0.02em">Sobre</span></h2>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; font-size: 17px">
 <p style="margin: 0; color: #C9D1D9">Tenho 25 anos e curso Engenharia de Computação no Centro Universitário de Votuporanga (Unifev): concluí o 8º período e em 2027 entro no 9º. Comecei no suporte de TI montando e mantendo computadores e atendendo usuários, e hoje também faço o atendimento N1 de um provedor de internet.</p>
-<p style="margin: 0; color: #C9D1D9">Em paralelo, desenvolvo sistemas web com Python, C# e TypeScript, de projetos da faculdade a sistemas usados no dia a dia por clientes reais. A partir de janeiro de 2027, estou disponível para novas oportunidades.</p>
+<p style="margin: 0; color: #C9D1D9">Em paralelo, desenvolvo sistemas web com Python, C# e TypeScript, de projetos da faculdade a sistemas usados no dia a dia por clientes reais. No suporte, vejo de perto onde as pessoas travam, e é isso que guia como eu desenvolvo: sistemas simples de usar, que resolvem um problema de verdade. A partir de janeiro de 2027, estou disponível para novas oportunidades.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 14px">
 <span class="chip" style="padding: 9px 14px; background: #121820; border-radius: 10px">Membro da equipe <strong style="color: #F0F6FC; font-weight: 600">CodEX</strong></span>
 <span class="chip" style="padding: 9px 14px; background: #121820; border-radius: 10px">Redator e entrevistador no <strong style="color: #F0F6FC; font-weight: 600">OctaCast</strong></span>
@@ -330,6 +416,7 @@ disponível a partir de jan/2027
 <h2 style="position: relative; margin: 0; font-size: clamp(28px, 6vw, 38px); line-height: 1.15; font-weight: 800; color: #F0F6FC; letter-spacing: -0.03em; max-width: 640px">Quer conversar sobre uma vaga ou um projeto? Me chama.</h2>
 <div style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
 <a class="btn" href="mailto:gstvakihiro@gmail.com" style="padding: 13px 20px; border-radius: 10px; background: var(--ac); color: #0B0F14; font-weight: 500">gstvakihiro@gmail.com</a>
+<button id="copy-mail" class="btn" type="button" style="display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; border-radius: 10px; border: 1px solid #30363D; background: rgba(255,255,255,.02); color: #E6EDF3; font: inherit; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="cp-a">Copiar e-mail</span><span class="cp-b" role="status" style="color: var(--ac)">Copiado!</span></button>
 <a class="btn" href="https://www.linkedin.com/in/gustavo-akihiro-29127b298/" style="padding: 13px 20px; border-radius: 10px; border: 1px solid #30363D; background: rgba(255,255,255,.02)">LinkedIn</a>
 <a class="btn" href="https://github.com/gstvakihiro" style="padding: 13px 20px; border-radius: 10px; border: 1px solid #30363D; background: rgba(255,255,255,.02)">GitHub</a>
 <a class="btn" href="curriculo-gustavo-akihiro.pdf" download="curriculo-gustavo-akihiro.pdf" style="padding: 13px 20px; border-radius: 10px; border: 1px solid #30363D; background: rgba(255,255,255,.02)">Currículo (PDF)</a>
@@ -346,6 +433,202 @@ disponível a partir de jan/2027
 </div>
 </footer>
 </div>
-<script>document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});document.addEventListener('click',function(e){var d=document.querySelector('.mnav');if(d&&d.open&&!d.contains(e.target))d.open=false});</script>
+<script>
+function startNet(cv){
+    if (!cv || cv._net) return function () {};
+    cv._net = true;
+    var host = cv.parentElement, ctx = cv.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, pts = [], m = { x: -9999, y: -9999, on: false };
+    var running = true, inView = true, frame = 0, rgb = '79,209,165', raf = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var LINK = 120, REACH = 170;
+    function readColor() {
+      var v = (getComputedStyle(host).getPropertyValue('--ac') || '').trim();
+      var h = v.charAt(0) === '#' ? v.slice(1) : '';
+      if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+      if (h.length === 6) rgb = parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16);
+    }
+    function size() {
+      var r = host.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.max(28, Math.min(110, W * H / 10000)));
+      while (pts.length < n) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.3 + 0.8 });
+      pts.length = n;
+      if (reduce) draw();
+    }
+    function draw() {
+      if (frame++ % 60 === 0) readColor();
+      ctx.clearRect(0, 0, W, H);
+      if (m.on) {
+        var g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 260);
+        g.addColorStop(0, 'rgba(' + rgb + ',0.13)');
+        g.addColorStop(1, 'rgba(' + rgb + ',0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      }
+      var i, j, p, q, dx, dy, d;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        if (!reduce) {
+          if (m.on) {
+            dx = p.x - m.x; dy = p.y - m.y; d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 110 && d > 0.1) { var f = (1 - d / 110) * 1.2; p.x += dx / d * f; p.y += dy / d * f; }
+          }
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+          if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+        }
+      }
+      ctx.lineWidth = 1;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        for (j = i + 1; j < pts.length; j++) {
+          q = pts[j]; dx = p.x - q.x; dy = p.y - q.y;
+          if (dx > LINK || dx < -LINK || dy > LINK || dy < -LINK) continue;
+          d = Math.sqrt(dx * dx + dy * dy);
+          if (d < LINK) {
+            ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - d / LINK) * 0.22).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        var near = false;
+        if (m.on) {
+          dx = p.x - m.x; dy = p.y - m.y; d = Math.sqrt(dx * dx + dy * dy);
+          if (d < REACH) {
+            near = true;
+            ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - d / REACH) * 0.55).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = near ? 'rgba(' + rgb + ',0.95)' : 'rgba(201,209,217,0.45)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, near ? p.r + 0.6 : p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    function loop() {
+      raf = 0;
+      if (!running || !inView || document.hidden) return;
+      draw();
+      raf = requestAnimationFrame(loop);
+    }
+    function wake() { if (!reduce && !raf && running && inView && !document.hidden) raf = requestAnimationFrame(loop); }
+    function move(e) {
+      var r = host.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      m.on = x >= 0 && y >= 0 && x <= r.width && y <= r.height;
+      m.x = x; m.y = y;
+      if (reduce) return;
+    }
+    function leave() { m.on = false; }
+    readColor(); size();
+    var ro = window.ResizeObserver ? new ResizeObserver(size) : null;
+    if (ro) ro.observe(host); else window.addEventListener('resize', size);
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { inView = es[0].isIntersecting; wake(); }) : null;
+    if (io) io.observe(host);
+    window.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerleave', leave);
+    window.addEventListener('blur', leave);
+    document.addEventListener('visibilitychange', wake);
+    if (reduce) draw(); else wake();
+    return function () {
+      running = false; if (raf) cancelAnimationFrame(raf);
+      if (ro) ro.disconnect(); if (io) io.disconnect();
+      window.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', leave);
+      window.removeEventListener('blur', leave);
+      document.removeEventListener('visibilitychange', wake);
+      cv._net = false;
+    };
+}
+startNet(document.getElementById("net"));
+(function(){
+    if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return function () {};
+    var cards = [].slice.call(document.querySelectorAll('#projetos .card')), offs = [];
+    cards.forEach(function (c) {
+      function mv(e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transition = 'transform .08s ease-out, border-color .3s, box-shadow .3s';
+        c.style.transform = 'perspective(900px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) translateY(-6px)';
+        c.style.setProperty('--mx', ((x + 0.5) * 100).toFixed(1) + '%');
+        c.style.setProperty('--my', ((y + 0.5) * 100).toFixed(1) + '%');
+      }
+      function lv() { c.style.transition = ''; c.style.transform = ''; }
+      c.addEventListener('pointermove', mv);
+      c.addEventListener('pointerleave', lv);
+      offs.push(function () { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerleave', lv); lv(); });
+    });
+    return function () { offs.forEach(function (f) { f(); }); };
+})();
+function termRun(cmd){
+    var c = (cmd || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    var L = function (t, cls, href) { return { t: t, cls: cls || '', href: href || '' }; };
+    if (!c) return [];
+    if (c === 'clear' || c === 'limpar' || c === 'cls') return 'CLEAR';
+    if (c === 'help' || c === 'ajuda' || c === '?') return [
+      L('comandos disponíveis:', 't-dim'),
+      L('  sobre        quem sou eu'),
+      L('  projetos     o que eu já construí'),
+      L('  skills       tecnologias que uso'),
+      L('  experiencia  onde trabalho'),
+      L('  contato      como falar comigo'),
+      L('  curriculo    baixar o currículo em PDF'),
+      L('  clear        limpar o terminal'),
+      L('dica: use ↑ e ↓ para repetir comandos', 't-dim')
+    ];
+    if (c === 'sobre' || c === 'whoami' || c === 'about') return [
+      L('Gustavo Akihiro, 25 anos.'),
+      L('Suporte N1 na Flash Net Brasil e suporte de TI na'),
+      L('Secretaria de Saúde de Votuporanga.'),
+      L('Eng. de Computação na Unifev, conclusão em 2027.'),
+      L('Desenvolvo sistemas web, alguns em uso por clientes reais.', 't-ok')
+    ];
+    if (c === 'projetos' || c === 'ls' || c === 'ls projetos' || c === 'ls projetos/' || c === 'projects') return [
+      L('presidente/   jogo de cartas com IA', 't-ok', 'https://president-henna.vercel.app'),
+      L('gena/         pedidos de padaria', 't-ok'),
+      L('arena-verao/  reservas de quadras', 't-ok', 'https://reservaquadras.runasp.net/'),
+      L('dexforge/     Pokédex + minijogo', 't-ok', 'https://dexforge-zeta.vercel.app'),
+      L('adotapet/     adoção de animais', 't-ok', 'https://github.com/gstvakihiro/adotapet'),
+      L('clique num projeto para abrir', 't-dim')
+    ];
+    if (c === 'skills' || c === 'habilidades' || c === 'stack') return [
+      L('linguagens  Python · C# · JavaScript · TypeScript · C'),
+      L('backend     Django · FastAPI · .NET · WebSocket'),
+      L('frontend    React · Next.js · Tailwind CSS · Bootstrap'),
+      L('dados       PostgreSQL · SQL Server · Supabase · Redis'),
+      L('ferramentas Docker · Git · GitHub Actions'),
+      L('suporte     hardware · software · roteadores/ONU · chamados')
+    ];
+    if (c === 'experiencia' || c === 'experiência' || c === 'exp') return [
+      L('2026 — atual   Suporte N1 · Flash Net Brasil'),
+      L('2025 — 2027    Estágio em Suporte de TI · Secretaria de Saúde'),
+      L('2023 — 2027    Eng. de Computação · Unifev', 't-dim')
+    ];
+    if (c === 'contato' || c === 'contact' || c === 'email') return [
+      L('gstvakihiro@gmail.com', 't-ok', 'mailto:gstvakihiro@gmail.com'),
+      L('linkedin.com/in/gustavo-akihiro', 't-ok', 'https://www.linkedin.com/in/gustavo-akihiro-29127b298/'),
+      L('github.com/gstvakihiro', 't-ok', 'https://github.com/gstvakihiro')
+    ];
+    if (c === 'curriculo' || c === 'currículo' || c === 'cv' || c === 'resume') return [
+      L('baixar curriculo-gustavo-akihiro.pdf', 't-ok', 'curriculo-gustavo-akihiro.pdf')
+    ];
+    if (c.indexOf('sudo') === 0) return [L('permissão negada. boa tentativa :)', 't-err')];
+    if (c.indexOf('ping') === 0) return [
+      L('64 bytes de gustavo: tempo=1ms', 't-dim'),
+      L('conexão estável. hábito de quem trabalha no N1.', 't-ok')
+    ];
+    if (c === 'date' || c === 'data') return [L(new Date().toLocaleString('pt-BR'))];
+    if (c === 'exit' || c === 'sair') return [L('não dá para sair daqui. mas dá para me chamar: contato', 't-dim')];
+    if (c === 'rm -rf /' || c === 'rm -rf') return [L('nem pensar.', 't-err')];
+    return [L('comando não encontrado: ' + c, 't-err'), L('digite help para ver os comandos', 't-dim')];
+}
+(function(){var inp=document.getElementById('term-in'),out=document.getElementById('term-out'),body=document.getElementById('term-body'),hist=[],hi=0;
+function add(l){var d=document.createElement('div');d.className=l.cls||'';if(l.href){var a=document.createElement('a');a.href=l.href;a.textContent=l.t;d.appendChild(a)}else d.textContent=l.t;out.appendChild(d)}
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var v=inp.value;inp.value='';if(v.trim())hist.push(v);hi=hist.length;var r=termRun(v);if(r==='CLEAR'){out.textContent=''}else{add({t:'$ '+v,cls:'t-cmd'});r.forEach(add)}body.scrollTop=body.scrollHeight}else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];e.preventDefault()}}else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=''}}});
+var cb=document.getElementById('copy-mail'),ct;cb.addEventListener('click',function(){function done(){cb.classList.add('copied');clearTimeout(ct);ct=setTimeout(function(){cb.classList.remove('copied')},1800)}try{navigator.clipboard.writeText('gstvakihiro@gmail.com').then(done,done)}catch(err){done()}});
+document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
+document.addEventListener('click',function(e){var d=document.querySelector('.mnav');if(d&&d.open&&!d.contains(e.target))d.open=false});})();
+</script>
 </body>
 </html>
